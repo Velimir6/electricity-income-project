@@ -22,6 +22,7 @@ def write_figures(panel, latest, coverage, directory="figures"):
         ax.plot(coverage.index, coverage.usable, label="Usable linked observations", color=BLUE)
         ax.set(title="Coverage of the economy-year join",
                xlabel="Calendar year", ylabel="Economies", ylim=(0, 230))
+        ax.set_xticks([2005, 2008, 2011, 2014, 2017, 2020, 2024])
         ax.legend(frameon=False, loc="lower left")
         fig.savefig(out / "coverage.png")
         plt.close(fig)
@@ -38,6 +39,7 @@ def write_figures(panel, latest, coverage, directory="figures"):
             ax.annotate(row.economy, (row.gdp_ppp_pc, row.wind_solar_pct),
                         xytext=offset, textcoords="offset points", color=color, ha=align)
         ax.set_xscale("log", base=2)
+        ax.set_xticks([1000 * 2**k for k in range(8)])
         ax.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value/1000:g}k"))
         ax.set(title="Income and wind and solar generation in 2024",
                xlabel="Real GDP per person (2021 international dollars, log scale)",
@@ -54,7 +56,7 @@ def write_figures(panel, latest, coverage, directory="figures"):
             axes[1].plot(series.year, series.gdp_ppp_pc, color=color, marker="o", markersize=3)
         axes[0].set(title="Bulgaria and Romania, 2005–2024", ylabel="Wind and solar share (%)")
         axes[1].set(xlabel="Calendar year", ylabel="GDP per person\n(2021 international dollars)")
-        axes[1].set_xticks(np.arange(2005, 2025, 3))
+        axes[1].set_xticks([*np.arange(2005, 2023, 3), 2024])
         axes[1].yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value/1000:g}k"))
         axes[0].legend(frameon=False)
         fig.savefig(out / "bulgaria_romania.png")
